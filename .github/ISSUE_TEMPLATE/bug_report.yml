@@ -1,0 +1,79 @@
+name: Bug report
+description: Report a reproducible problem in the pipeline, API, UI, or tooling.
+title: "[Bug]: "
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not include credentials, private documents,
+        real payment details, or customer data.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component
+      options:
+        - Granite Guardian verification
+        - Deterministic policy checks
+        - Mellea repair
+        - Frontier provider or cache
+        - Docling preprocessing
+        - Booth UI
+        - API or SSE events
+        - MCP server
+        - Documentation or setup
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and why it is incorrect.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Run ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        OS:
+        Python:
+        Node:
+        Ollama:
+        Guardian model:
+        Run mode:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or receipt excerpt
+      render: shell
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues for duplicates.
+          required: true
+        - label: I removed credentials, private data, and real payment information.
+          required: true

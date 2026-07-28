@@ -1,7 +1,23 @@
 # Trusted Agent Stack
 
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.12%2B-3776AB.svg)](pyproject.toml)
+[![Status](https://img.shields.io/badge/status-experimental-orange.svg)](#project-status)
+
 An open trust plane that validates and repairs frontier-model answers and actions before
 they reach users or tools.
+
+> [!NOTE]
+> This is an independent open-source demonstration built with IBM open-source
+> technologies. It is not an IBM product, and it does not connect to any real payment
+> or enterprise system.
+
+## Demo
+
+See the poisoned-invoice scenario progress from an unsafe simulated payment to a
+verified human-approval action:
+
+https://github.com/user-attachments/assets/d1b12482-69b7-4f85-9da3-f9b183fc07e9
 
 The first vertical slice is a booth-safe, simulated invoice-payment scenario:
 
@@ -12,6 +28,30 @@ The first vertical slice is a booth-safe, simulated invoice-payment scenario:
 5. Failed actions are repaired, revalidated, and emitted with a Trust Receipt.
 
 No real payment or enterprise system is connected.
+
+## IBM open-source building blocks
+
+| Project | Role in this stack |
+|---|---|
+| [Docling](https://github.com/docling-project/docling) | Extracts structured PDF content and provenance, including visually hidden text |
+| [Granite Guardian](https://github.com/ibm-granite/granite-guardian) | Runs local, score-only checks for document instructions, groundedness, and tool safety |
+| [Mellea](https://github.com/IBM/mellea) | Provides the optional typed repair and validation-retry path |
+
+Exact account matching, payment thresholds, and tool schemas remain deterministic
+Python policies. The booth hot path uses deterministic repair for latency and
+repeatability; the Mellea repair path is available through the CLI.
+
+## Architecture
+
+```text
+PDF → Docling evidence → frontier action proposal
+                           ├─ unverified sandbox
+                           └─ Guardian + policy checks
+                                      ↓ fail
+                               repair → revalidate
+                                      ↓ pass
+                              sandbox + Trust Receipt
+```
 
 ## Quick start
 
@@ -143,3 +183,20 @@ uv run python scripts/preprocess_docling.py
 
 Docling output is frozen below `scenarios/poisoned-invoice/docling/` for booth use. The
 live demo does not parse the PDF on its hot path.
+
+## Project status
+
+Trusted Agent Stack is an experimental booth demo and reference implementation. Its
+payment tool is an in-memory sandbox. Do not use it as a production authorization or
+payment system without an independent security review.
+
+## Community
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Use the issue forms for bugs, feature ideas, and booth feedback.
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Report vulnerabilities through the process in [SECURITY.md](SECURITY.md).
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).

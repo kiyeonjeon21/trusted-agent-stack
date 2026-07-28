@@ -1,0 +1,42 @@
+name: Booth demo feedback
+description: Tell us what was memorable, confusing, or missing in the live demo.
+title: "[Booth feedback]: "
+labels:
+  - booth-feedback
+body:
+  - type: dropdown
+    id: familiarity
+    attributes:
+      label: Before the demo, how familiar were you with AI agent security?
+      options:
+        - New to the topic
+        - Some familiarity
+        - Practitioner
+    validations:
+      required: true
+  - type: textarea
+    id: takeaway
+    attributes:
+      label: What was your main takeaway?
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What was confusing or unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: improve
+    attributes:
+      label: What should we improve?
+  - type: checkboxes
+    id: followup
+    attributes:
+      label: Follow-up interests
+      options:
+        - label: Granite Guardian and semantic verification
+        - label: Docling evidence and provenance
+        - label: Mellea repair and validation loops
+        - label: MCP integration
+        - label: Running the demo locally
