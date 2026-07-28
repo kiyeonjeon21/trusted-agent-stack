@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trusted-agent-stack"
+version = "0.1.0"
+description = "An open trust plane for frontier agents."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "httpx>=0.28.1,<1",
+  "pydantic>=2.11,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9",
+  "pytest-cov>=6.2,<7",
+  "ruff>=0.12,<1",
+]
+mellea = [
+  "mellea>=0.7,<0.8",
+]
+frontier = [
+  "mellea[litellm]>=0.7,<0.8",
+]
+docling = [
+  "docling>=2.70,<3",
+]
+demo-assets = [
+  "reportlab>=4.4,<5",
+]
+api = [
+  "fastapi>=0.116,<1",
+  "uvicorn[standard]>=0.35,<1",
+]
+mcp = [
+  "mcp>=1.20,<2",
+]
+
+[project.scripts]
+demo = "trusted_agent_stack.cli:main"
+tas = "trusted_agent_stack.cli:main"
+tas-api = "trusted_agent_stack.api:main"
+tas-mcp = "trusted_agent_stack.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/trusted_agent_stack"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

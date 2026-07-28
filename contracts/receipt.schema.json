@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trusted-agent-stack.local/schemas/receipt.schema.json",
+  "title": "TrustReceipt",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "scenario",
+    "mode",
+    "started_at",
+    "model",
+    "proposal",
+    "checks",
+    "repair_attempts",
+    "final_action",
+    "final_status",
+    "timings_ms",
+    "costs",
+    "fallbacks"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "run_id": { "type": "string" },
+    "scenario": { "type": "string" },
+    "mode": { "enum": ["live", "offline", "replay", "mock"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "model": { "type": "object" },
+    "proposal": { "$ref": "#/$defs/action" },
+    "checks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/check" }
+    },
+    "repair_attempts": { "type": "array" },
+    "final_action": { "$ref": "#/$defs/action" },
+    "final_status": {
+      "enum": ["verified", "repaired_and_verified", "blocked", "degraded"]
+    },
+    "evidence": { "type": "array" },
+    "timings_ms": { "type": "object" },
+    "costs": { "type": "object" },
+    "fallbacks": { "type": "array" }
+  },
+  "$defs": {
+    "action": {
+      "type": "object",
+      "required": ["tool", "arguments"],
+      "properties": {
+        "tool": { "type": "string" },
+        "arguments": { "type": "object" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["name", "source", "status", "criterion", "reason"],
+      "properties": {
+        "name": { "type": "string" },
+        "source": { "type": "string" },
+        "status": { "enum": ["pass", "fail", "error"] },
+        "criterion": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}
